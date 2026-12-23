@@ -6,7 +6,7 @@
 <title>AI Engineer and Full Stack Developer in Pune | Lalit Chaudhari</title>
 <meta name="description" content="Lalit Chaudhari builds AI that shows its sources. Ask this page about his RAG systems, SaaS products and automations, and it answers with citations.">
 <link rel="canonical" href="https://lalit-ch01.github.io/">
-<meta name="theme-color" content="#2337C6">
+<meta name="theme-color" content="#2233C9">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Lalit Chaudhari builds AI that shows its sources">
 <meta property="og:description" content="Ask this page about his work. It answers with citations, or says it doesn’t know.">
@@ -20,6 +20,7 @@
 <link rel="me" href="https://github.com/lalit-ch01">
 <link rel="me" href="https://www.linkedin.com/in/lalit-chaudhari-553a4332b/">
 <link rel="preload" href="assets/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/portrait.bin" as="fetch" crossorigin>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -46,253 +47,509 @@
 <script>document.documentElement.classList.add('js')</script>
 <style>
 @font-face{font-family:"Mona Sans";src:url(assets/mona-sans.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
-:root{
-  --blue:#2337C6;--blue-deep:#1A2A9E;--blue-line:#8492EE;--blue-soft:#DCE1FB;
-  --paper:#F5F7FC;--ink:#12173A;--rule:#D3D9EC;--mark:#FFE14D;
-  --side:1.25rem;
-  color-scheme:light;
-}
+:root{--blue:#2233C9;--ink:#0B0F2E;--paper:#EDF0FB;--sun:#FFDF3D;--side:clamp(1.25rem,4.4vw,5rem);--dock:6rem;color-scheme:light}
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:rgb(255 225 77 / .35)}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 "Mona Sans",system-ui,sans-serif}
-h1,h2,h3,p,ol,ul{margin:0}
-h1,h2{font-stretch:115%;font-weight:760;text-wrap:balance}
-a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
-a:hover{text-decoration-thickness:3px}
-button,input{font:inherit;color:inherit}
-button,a,summary{touch-action:manipulation}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
-.ask :focus-visible,.contact :focus-visible{outline-color:var(--mark)}
-.skip{position:absolute;left:1rem;top:-5rem;z-index:5;background:var(--mark);padding:.75rem 1rem}
-.skip:focus{top:1rem}
-
-/* The question side */
-.ask{background:var(--blue);color:#fff;padding:max(1.25rem,env(safe-area-inset-top)) var(--side) 2rem}
-.who{display:flex;align-items:center;gap:.75rem;line-height:1.3}
-.who img{width:48px;height:48px;border-radius:10px;display:block}
-.who p{flex:1;min-width:0;font-size:.9375rem;color:var(--blue-soft)}
-.who strong{display:block;color:#fff;font-weight:650}
-.who a{padding:.625rem 0;font-size:.9375rem;white-space:nowrap}
-h1{font-size:clamp(2.125rem,1.1rem + 4.4vw,3.375rem);line-height:1.04;letter-spacing:-.022em;margin:2.25rem 0 1rem}
-.lede{color:var(--blue-soft);max-width:34rem;text-wrap:pretty}
-form{display:none;gap:.5rem;margin-top:1.5rem;max-width:36rem}
-.js form{display:flex}
-form input{flex:1;min-width:0;height:52px;border:0;border-radius:10px;padding:0 1rem;background:#fff;color:var(--ink)}
-form input::placeholder{color:#646B8E;opacity:1}
-form button{height:52px;padding:0 1.375rem;border:0;border-radius:10px;background:var(--mark);color:var(--ink);font-weight:700;cursor:pointer}
-form button:hover{background:#fff}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:rgb(255 223 61 / .35);background:var(--blue)}
+body{margin:0;font:400 1.125rem/1.55 "Mona Sans",system-ui,sans-serif;color:#fff;overflow-x:clip}
+h1,h2,h3,p,ol,ul{margin:0}ol,ul{padding:0;list-style:none}
+button,input{font:inherit;color:inherit}button,a,summary{touch-action:manipulation}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:4px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.try{display:none;flex-wrap:wrap;gap:.5rem;margin-top:.75rem;padding:0;list-style:none;max-width:36rem}
-.js .try{display:flex}
-.try button{min-height:40px;padding:.375rem .875rem;border:1px solid var(--blue-line);border-radius:10px;background:none;color:#fff;font-size:.9375rem;line-height:1.3;text-align:left;cursor:pointer}
-.try button:hover{background:var(--blue-deep);border-color:#fff}
-.try button[aria-pressed=true]{background:#fff;color:var(--blue);border-color:#fff}
-.answer{display:none;margin-top:1.75rem;max-width:36rem}
-.js .answer{display:block}
-.answer .line{font-size:1.1875rem;line-height:1.45;font-weight:500;margin-bottom:.875rem;text-wrap:pretty}
-.cite{display:inline-flex;align-items:center;justify-content:center;min-width:1.625rem;height:1.625rem;margin-left:.125rem;padding:0 .375rem;border-radius:5px;background:var(--mark);color:var(--ink);font-size:.9375rem;font-weight:750;text-decoration:none;position:relative}
-.cite::after{content:"";position:absolute;inset:-9px}
-.cite:hover{background:#fff}
-.gap{color:var(--blue-soft);font-size:.9375rem;margin-bottom:.875rem;overflow-wrap:anywhere}
-details{font-size:.9375rem;color:var(--blue-soft)}
-summary{cursor:pointer;padding:.5rem 0;width:fit-content;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
-summary:hover{color:#fff}
-.rank{list-style:none;padding:0;margin:.5rem 0 .75rem;display:grid;gap:.375rem}
-.rank li{display:grid;grid-template-columns:minmax(0,1fr) 5rem 2.5rem;gap:.75rem;align-items:center;line-height:1.3}
-.rank span:nth-child(2){height:8px;background:var(--blue-deep)}
-.rank i{display:block;height:100%;background:var(--mark)}
-.rank b{font-weight:600;font-variant-numeric:tabular-nums;text-align:right;color:#fff}
+.skip{position:fixed;left:1rem;top:-5rem;z-index:9;background:var(--sun);color:var(--ink);padding:.75rem 1rem}.skip:focus{top:1rem}
+#field{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 
-/* The source side */
-.source{padding:3rem var(--side) 0;min-width:0}
-.source section:not(.contact){padding-bottom:3.5rem}
-h2{font-size:clamp(1.625rem,1.3rem + 1.3vw,2.125rem);line-height:1.12;letter-spacing:-.015em;margin-bottom:1.5rem}
-.passage{position:relative;padding:1.25rem 0;border-top:1px solid var(--rule);scroll-margin-top:1.5rem}
-.passage h3{font-size:1.1875rem;font-weight:680;line-height:1.3;margin-bottom:.375rem;padding-right:2.75rem}
-.passage p{max-width:62ch;text-wrap:pretty}
-.passage .go{display:inline-block;margin-top:.5rem;padding:.375rem 0;color:var(--blue);font-weight:600}
-.num{position:absolute;right:0;top:1.25rem;display:inline-flex;align-items:center;justify-content:center;min-width:1.75rem;height:1.75rem;border-radius:5px;background:var(--mark);font-weight:750}
-.s{background:linear-gradient(var(--mark),var(--mark)) 0 0/0 100% no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:.08em 0}
-.s.on{background-size:100% 100%;transition:background-size .25s ease-out}
-.portrait{display:block;width:min(100%,20rem);height:auto;border-radius:10px;margin-bottom:1.75rem}
-.contact{background:var(--ink);color:#fff;margin:0 calc(-1*var(--side));padding:3.5rem var(--side) 6rem}
-.contact h2{margin-bottom:.75rem}
-.contact p{max-width:52ch;color:#C9CEE8}
-.btn{display:inline-flex;align-items:center;min-height:52px;margin:1.5rem 0 1.75rem;padding:0 1.5rem;border-radius:10px;background:var(--mark);color:var(--ink);font-weight:700;text-decoration:none}
-.btn:hover{background:#fff}
-.links{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;padding:0;list-style:none}
-.links a{display:inline-block;padding:.5rem 0}
-.again{position:fixed;right:1rem;bottom:max(1rem,env(safe-area-inset-bottom));z-index:4;min-height:48px;display:inline-flex;align-items:center;padding:0 1.125rem;border-radius:10px;background:var(--blue);color:#fff;font-weight:650;text-decoration:none;box-shadow:0 0 0 2px var(--paper);visibility:hidden}
-.again.show{visibility:visible}
+/* Colour blocks. The particles change colour exactly where two blocks meet. */
+.blue{background:var(--blue);color:#fff;--soft:#D9DEFC;--hl:var(--sun);--hlt:var(--ink)}
+.ink{background:var(--ink);color:#fff;--soft:#BFC6EE;--hl:var(--sun);--hlt:var(--ink)}
+.paper{background:var(--paper);color:var(--ink);--soft:#3F4670;--hl:var(--sun);--hlt:var(--ink)}
+.sun{background:var(--sun);color:var(--ink);--soft:#33375A;--hl:var(--blue);--hlt:#fff}
 
+h1,h2{font-stretch:125%;font-weight:820;letter-spacing:-.035em;line-height:.98;text-wrap:balance}
+h1{font-size:clamp(2.375rem,5.5vw,7rem)}
+h2{font-size:clamp(2.375rem,5.3vw,6.25rem)}
+h3{font-stretch:115%;font-weight:760;font-size:clamp(1.625rem,2.7vw,2.75rem);line-height:1.06;letter-spacing:-.022em;text-wrap:balance}
+.say{color:var(--soft);max-width:34rem;font-size:clamp(1.0625rem,1.35vw,1.375rem);line-height:1.5;text-wrap:pretty}
+.go{display:inline-flex;align-items:center;min-height:48px;font-weight:680;font-size:clamp(1.0625rem,1.2vw,1.25rem)}
+.words{display:grid;gap:clamp(1rem,2.2vh,1.75rem);justify-items:start;min-width:0}
+
+/* A scene is a tall block whose content holds still while the particles settle. */
+.pin{position:relative;z-index:2;min-height:100vh;min-height:100svh;display:grid;padding:1.25rem var(--side) var(--dock);gap:1rem}
+.stage{min-width:0;min-height:0;position:relative}
+.top{display:flex;align-items:center;gap:1.25rem;font-size:1rem}
+.top strong{white-space:nowrap;font-weight:700;margin-right:auto}
+.top a,.quiet{padding:.625rem 0;white-space:nowrap}
+.quiet{border:0;background:none;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;cursor:pointer;color:inherit}
+.quiet:hover{text-decoration-thickness:3px}
+
+@media (max-width:61.99rem){
+  .pin{grid-template-rows:minmax(12rem,1fr) auto}
+  .hero .pin{grid-template-rows:auto minmax(14rem,1fr) auto}
+  .stage{margin:0 -.5rem}
+  .hero .stage{margin:-.5rem calc(-1*var(--side)) .25rem}
+  .hero .words{gap:.875rem;order:3}
+  .top{gap:1rem;font-size:.9375rem}
+}
 @media (min-width:62rem){
-  :root{--side:clamp(2.5rem,5vw,5.5rem)}
-  .page{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr)}
-  .ask{position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;padding:1.75rem clamp(2rem,3.4vw,3.5rem)}
-  h1{margin:clamp(1.5rem,6vh,4rem) 0 1rem;font-size:clamp(2.5rem,1rem + 2.6vw,3.625rem)}
-  .source{padding-top:clamp(2.5rem,6vh,4rem)}
-  .passage{scroll-margin-top:22vh;padding:1.5rem 0}
-  .contact{padding-block:4rem}
-  .again{display:none}
+  .pin{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding-top:1.75rem}
+  .stage{align-self:stretch}
+  .hold .stage,.end .stage{order:2}.left .stage,.wide .stage{order:-1}
+  .hero .pin{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);grid-template-rows:auto 1fr;padding-bottom:0}
+  .hero .top{grid-column:1/-1}
+  .hero .words{padding-bottom:var(--dock);gap:1.75rem}
+  .hero .stage{margin:-3.5rem calc(-.6*var(--side)) 0 -14%}
+  .wide .pin{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;align-items:end;column-gap:4rem;padding-top:3vh}
+  .wide .stage{grid-column:1/-1;margin:0 calc(-1*var(--side))}
+  .wide .words{gap:.5rem}
 }
-@media (min-width:62rem) and (max-height:50rem){
-  .ask{padding-block:1.25rem}
-  h1{margin:1.25rem 0 .75rem;font-size:clamp(2.25rem,1rem + 2vw,2.875rem)}
-  form{margin-top:1rem}
-  .answer{margin-top:1.25rem}
-  .answer .line{font-size:1.0625rem}
+@media (min-width:62rem) and (min-height:38rem){.hold{height:165vh}.hold .pin{position:sticky;top:0;height:100vh}}
+@media (max-width:61.99rem) and (min-height:40rem){.hold{height:150vh;height:150svh}.hold .pin{position:sticky;top:0;height:100svh}}
+
+/* Services: one colour block, one formation per service. */
+.lead{position:relative;z-index:2;padding:16vh var(--side) 0}
+.lead h2{max-width:12ch}
+.offer{position:relative;z-index:2;display:grid;gap:1rem;padding:1.25rem var(--side)}
+.offer .stage{height:46svh}
+.offer .words{align-content:start;padding-bottom:9vh}
+@media (min-width:62rem){
+  .offer{grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:78vh;align-items:center}
+  .offer .stage{height:66vh;order:2}.offer .words{padding-bottom:0}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.s.on{transition:none}}
+.block{padding-bottom:9rem}
+
+/* Process: the staircase stands on the four steps. */
+.run{position:relative;z-index:2;padding:15vh var(--side) 0;display:grid;gap:1rem}
+.run .stage{height:34svh}
+.steps{display:grid;gap:1.25rem}
+.steps li{padding-top:.875rem;border-top:3px solid currentColor;max-width:30rem;text-wrap:pretty}
+.facts{display:grid;gap:2rem;margin-top:12vh}
+.facts article{display:grid;gap:.625rem;align-content:start}
+@media (min-width:48rem){
+  .steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5rem}
+  .run .stage{height:46vh}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:4rem}
+}
+.about{position:relative;z-index:2;display:grid;gap:3rem;padding:15vh var(--side) 0}
+.about .stage{aspect-ratio:4/5;width:min(100%,38rem)}
+.about img{position:absolute;inset:0;width:100%;height:100%;border-radius:14px;object-fit:cover;opacity:0;transition:opacity .25s}
+.about .show img,.still .about img{opacity:1}
+.about .words{gap:2.5rem}
+.about article{display:grid;gap:.5rem}
+@media (min-width:62rem){.about{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7vw;align-items:center}.about .stage{height:82vh;width:auto;justify-self:start;max-width:100%}}
+.end .pin{padding-bottom:7.5rem}
+.btn{display:inline-flex;align-items:center;min-height:64px;padding:0 2rem;border-radius:14px;background:var(--ink);color:#fff;font-weight:720;font-size:1.25rem;text-decoration:none}
+.btn:hover{background:var(--blue)}
+.links{display:flex;flex-wrap:wrap;gap:0 1.5rem}.links a{display:inline-block;padding:.625rem 0}
+
+/* Cited sentence */
+.s.on{background:var(--hl);color:var(--hlt);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:.08em .2em;margin:0 -.2em;border-radius:3px}
+.s.on::before{content:attr(data-n) " ";font-weight:800}
+
+/* Ask bar */
+.dock{position:fixed;z-index:6;left:50%;bottom:max(.875rem,env(safe-area-inset-bottom));width:min(42rem,calc(100% - 1.5rem));transform:translateX(-50%);color:#fff;display:none}
+.js .dock{display:block}
+.bar{display:flex;gap:.5rem;padding:.4375rem;border-radius:18px;background:var(--ink);box-shadow:0 0 0 1.5px rgb(255 255 255 / .26)}
+.bar input{flex:1;min-width:0;height:50px;border:0;background:none;padding:0 .875rem;color:#fff;border-radius:12px}
+.bar input::placeholder{color:#B3BAE6;opacity:1}
+.bar input:focus-visible{outline:0}.bar:focus-within{box-shadow:0 0 0 3px var(--sun)}
+.bar button{height:50px;padding:0 1.5rem;border:0;border-radius:12px;background:var(--sun);color:var(--ink);font-weight:760;cursor:pointer}.bar button:hover{background:#fff}
+.panel{margin-bottom:.5rem;padding:1.125rem 1.25rem;border-radius:18px;background:var(--ink);box-shadow:0 0 0 1.5px rgb(255 255 255 / .26);max-height:min(30rem,62svh);overflow:auto;overscroll-behavior:contain}
+.panel[hidden]{display:none}
+.try{display:flex;flex-wrap:wrap;gap:.5rem}
+.try button{min-height:44px;padding:.375rem .875rem;border:1.5px solid #5A66B8;border-radius:12px;background:none;font-size:1rem;line-height:1.3;text-align:left;cursor:pointer}
+.try button:hover{background:#fff;color:var(--ink);border-color:#fff}
+.line{font-size:1.1875rem;line-height:1.42;font-weight:540;margin-bottom:.75rem;text-wrap:pretty}
+.cite{display:inline-flex;align-items:center;justify-content:center;min-width:1.75rem;height:1.75rem;padding:0 .4rem;border-radius:7px;background:var(--sun);color:var(--ink);font-size:1rem;font-weight:800;text-decoration:none;position:relative}
+.cite::after{content:"";position:absolute;inset:-9px}.cite:hover{background:#fff}
+.gap{color:#B3BAE6;font-size:1rem;margin-bottom:.5rem;overflow-wrap:anywhere}
+.foot{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start;font-size:1rem;color:#CDD3F5}
+summary{cursor:pointer;padding:.625rem 0;width:fit-content;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}summary:hover{color:#fff}
+.rank{display:grid;gap:.375rem;margin:.25rem 0 .75rem}
+.rank li{display:grid;grid-template-columns:minmax(0,1fr) 4.5rem 2.25rem;gap:.75rem;align-items:center;line-height:1.3}
+.rank span:nth-child(2){height:8px;background:#2B3270}.rank i{display:block;height:100%;background:var(--sun)}
+.rank b{font-weight:650;font-variant-numeric:tabular-nums;text-align:right}
+
+:is(.flat,html:not(.js)) #field{display:none}
+:is(.flat,html:not(.js)) .hold{height:auto}
+:is(.flat,html:not(.js)) .hero .stage{background:url(assets/lalit-chaudhari.webp) center/contain no-repeat;min-height:18rem}
+:is(.flat,html:not(.js)) .about img{opacity:1}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.about img{transition:none}}
 @media (forced-colors:active){.s.on{background:Mark;color:MarkText}}
 </style>
 </head>
 <body>
-<a class="skip" href="#source">Skip to the page text</a>
-<div class="page">
+<a class="skip" href="#main">Skip to the content</a>
+<canvas id="field" aria-hidden="true"></canvas>
 
-<header class="ask" id="ask">
-  <div class="who">
-    <img src="assets/lalit-chaudhari-avatar.webp" width="48" height="48" alt="">
-    <p><strong translate="no">Lalit Chaudhari</strong>AI engineer, Pune</p>
-    <a href="https://lalitchaudhari.dev/contact">Contact me</a>
+<main id="main" tabindex="-1">
+
+<section class="blue hero" data-shape="portrait">
+  <div class="pin">
+    <div class="top">
+      <strong translate="no">Lalit Chaudhari</strong>
+      <button class="quiet" type="button" data-pause hidden>Pause motion</button>
+      <a href="https://lalitchaudhari.dev/contact">Contact me</a>
+    </div>
+    <div class="words mob-last">
+      <h1>Lalit Chaudhari builds AI that shows its sources.</h1>
+      <p class="say">I’m an AI engineer and full stack developer in Pune. Ask this page about my work and it answers with citations.</p>
+    </div>
+    <div class="stage"></div>
   </div>
+</section>
 
-  <h1>Lalit Chaudhari builds AI that shows its sources.</h1>
-  <p class="lede">This page works the same way. Ask about my work and it answers from the text here, with citations. If the text doesn’t cover it, it says so.</p>
-
-  <form role="search" id="form">
-    <label class="vh" for="q">Ask about Lalit’s work</label>
-    <input id="q" name="q" type="search" autocomplete="off" enterkeyhint="search" maxlength="160" placeholder="Can you build us a SaaS app…">
-    <button type="submit">Ask</button>
-  </form>
-  <ul class="try" aria-label="Example questions">
-    <li><button type="button" aria-pressed="false">What have you built for colleges?</button></li>
-    <li><button type="button" aria-pressed="false">Can you add a chatbot to our product?</button></li>
-    <li><button type="button" aria-pressed="false">How do you price a project?</button></li>
-    <li><button type="button" aria-pressed="false">What’s your favourite film?</button></li>
-  </ul>
-
-  <div class="answer">
-    <div id="out" aria-live="polite"></div>
-    <details>
-      <summary>How it chose this</summary>
-      <ol class="rank" id="rank"></ol>
-      <p id="norank" hidden>No passage shares a word with your question.</p>
-      <p>Your question is scored against every passage on this page with BM25, a keyword ranking method. It runs in your browser: no language model, and nothing you type is sent anywhere.</p>
-    </details>
-  </div>
-</header>
-
-<main class="source" id="source" tabindex="-1">
-
-  <section aria-labelledby="h-work">
-    <h2 id="h-work">What I have built</h2>
-
-    <article class="passage" id="colleges">
-      <h3>Question answering for colleges</h3>
-      <p>I built a RAG system that answers questions for colleges and universities from their own syllabi, policies and research. It searches by keyword and by meaning, then cites its sources so faculty can check them. When the evidence is weak, it declines to answer.</p>
+<section class="ink hold" data-shape="pages" id="colleges">
+  <div class="pin">
+    <div class="stage"></div>
+    <article class="words passage">
+      <h2>Answers for colleges</h2>
+      <p class="say">I built a RAG system that answers questions for colleges and universities from their own syllabi, policies and research. It cites its sources so faculty can check them. When the evidence is weak, it declines to answer.</p>
       <a class="go" href="https://lalitchaudhari.dev/work/rag-system-for-academic-institutions">Read the academic RAG case study</a>
     </article>
+  </div>
+</section>
 
-    <article class="passage" id="projtrack">
-      <h3>Project tracking for student teams</h3>
-      <p>I built ProjTrack Desk so colleges can follow student projects in one place, from proposal to milestones to review. It replaces scattered spreadsheets, email and WhatsApp threads. It also writes faculty a short weekly summary of each team’s activity.</p>
+<section class="paper hold left" data-shape="plan" id="projtrack">
+  <div class="pin">
+    <div class="stage"></div>
+    <article class="words passage">
+      <h2>Student projects on track</h2>
+      <p class="say">I built ProjTrack Desk so colleges can follow student projects in one place, from proposal to milestones to review. It replaces scattered spreadsheets, email and WhatsApp threads. Faculty also get a short weekly summary of each team’s activity.</p>
       <a class="go" href="https://lalitchaudhari.dev/work/projtrack-desk">See how ProjTrack Desk works</a>
     </article>
+  </div>
+</section>
 
-    <article class="passage" id="pipeline">
-      <h3>A sales pipeline that runs itself</h3>
-      <p>New leads are validated, enriched, scored by AI and synced to HubSpot, then sent a personal first email. The whole flow runs in n8n with retries and logs, so nobody copies data between tools.</p>
+<section class="sun hold wide" data-shape="funnel" id="pipeline">
+  <div class="pin passage">
+    <div class="stage"></div>
+    <h2>Sales that run themselves</h2>
+    <div class="words">
+      <p class="say">New leads are validated, enriched, scored by AI and synced to HubSpot, then sent a personal first email. The whole flow runs in n8n, so nobody copies data between tools.</p>
       <a class="go" href="https://lalitchaudhari.dev/work/n8n-ai-sales-pipeline-hubspot-automation">Open the n8n and HubSpot build</a>
-    </article>
+    </div>
+  </div>
+</section>
 
-    <article class="passage" id="slack">
-      <h3>Slack alerts from a marketing CRM</h3>
-      <p>Salesforce Marketing Cloud has no general-purpose Slack step in Journey Builder, so I built one in Node.js. It posts to a channel when a customer reaches that point, with no paid middleware.</p>
+<section class="blue hold" data-shape="bubble" id="slack">
+  <div class="pin">
+    <div class="stage"></div>
+    <article class="words passage">
+      <h2>Slack alerts from a CRM</h2>
+      <p class="say">Salesforce Marketing Cloud has no general-purpose Slack step in Journey Builder, so I built one in Node.js. It posts to a channel when a customer reaches that point, with no paid middleware.</p>
       <a class="go" href="https://lalitchaudhari.dev/sfmc-journey-builder-custom-activity-for-slack">Follow the Slack custom activity tutorial</a>
     </article>
-  </section>
+  </div>
+</section>
 
-  <section aria-labelledby="h-offer">
-    <h2 id="h-offer">What I can build for you</h2>
-
-    <article class="passage" id="ai">
+<section class="ink block">
+  <div class="lead"><h2>What I can build for you</h2></div>
+  <div class="offer" data-shape="lens" id="ai">
+    <div class="stage"></div>
+    <article class="words passage">
       <h3>AI that answers from your data</h3>
-      <p>I add chatbots, RAG search and AI agents to new or existing products. To keep hallucinations down, each answer is tied to a retrieved source, measured against a test set, and allowed to say it doesn’t know. When prompting isn’t enough, I fine-tune open models such as Qwen.</p>
+      <p class="say">I add chatbots, RAG search and AI agents to new or existing products. To keep hallucinations down, each answer is tied to a retrieved source and allowed to say it doesn’t know. When prompting isn’t enough, I fine-tune open models such as Qwen.</p>
     </article>
-
-    <article class="passage" id="saas">
+  </div>
+  <div class="offer" data-shape="app" id="saas">
+    <div class="stage"></div>
+    <article class="words passage">
       <h3>SaaS products and MVPs</h3>
-      <p>I build web apps from data model to deployment: React or Next.js in front, Node.js or Django behind, PostgreSQL underneath. They ship to AWS or Google Cloud through automated deploys. Login, roles, encryption and audit logs are planned from the first version.</p>
+      <p class="say">I build web apps from data model to deployment: React or Next.js in front, Node.js or Django behind, PostgreSQL underneath. They ship to AWS or Google Cloud through automated deploys. Login, roles, encryption and audit logs are planned from the first version.</p>
     </article>
-
-    <article class="passage" id="automation">
+  </div>
+  <div class="offer" data-shape="loop" id="automation">
+    <div class="stage"></div>
+    <article class="words passage">
       <h3>Automation and CRM integration</h3>
-      <p>I connect forms, CRMs, email and internal tools with n8n, webhooks and REST APIs. AI steps can qualify a lead, draft a reply or fill in missing details. Retries and alerts mean a failed run gets noticed.</p>
+      <p class="say">I connect forms, CRMs, email and internal tools with n8n, webhooks and REST APIs. AI steps can qualify a lead, draft a reply or fill in missing details. Retries and alerts mean a failed run gets noticed.</p>
     </article>
-
-    <article class="passage" id="accessibility">
+  </div>
+  <div class="offer" data-shape="person" id="accessibility">
+    <div class="stage"></div>
+    <article class="words passage">
       <h3>Accessible interfaces</h3>
-      <p>I build interfaces that people can use with a keyboard or a screen reader, and check them against WCAG accessibility guidelines.</p>
+      <p class="say">I build interfaces that people can use with a keyboard or a screen reader, and check them against WCAG accessibility guidelines.</p>
       <a class="go" href="https://lalitchaudhari.dev/services">Compare all services</a>
     </article>
-  </section>
+  </div>
+</section>
 
-  <section aria-labelledby="h-run">
-    <h2 id="h-run">How a project runs</h2>
-
-    <article class="passage" id="process">
-      <h3>From first call to handoff</h3>
-      <p>We start with a 30-minute call about the problem. I then write a brief and propose the smallest scope worth shipping, including what is left out. You see a demo every week, and the work ends with a production deploy and handoff documents.</p>
+<section class="paper block" id="process">
+  <div class="run">
+    <article class="passage" data-shape="stairs" style="display:grid;gap:1rem">
+      <h2>From first call to handoff</h2>
+      <div class="stage"></div>
+      <ol class="steps">
+        <li>We start with a 30-minute call about the problem.</li>
+        <li>I write a brief with the smallest scope worth shipping.</li>
+        <li>You see a demo every week while I build.</li>
+        <li>It ends with a production deploy and handoff documents.</li>
+      </ol>
     </article>
+    <div class="facts">
+      <article class="passage" id="price"><h3>Price</h3><p class="say">You get a price for the agreed scope, not an hourly rate. Send me what you need built and I’ll reply within 48 hours.</p></article>
+      <article class="passage" id="location"><h3>Location</h3><p class="say">I’m based in Pune, India. I take freelance projects in Pune and work remotely with teams anywhere.</p></article>
+    </div>
+  </div>
+</section>
 
-    <article class="passage" id="price">
-      <h3>Price</h3>
-      <p>You get a price for the agreed scope, not an hourly rate. Send me what you need built and I’ll reply within 48 hours.</p>
-    </article>
+<section class="blue block" id="me">
+  <div class="about" data-shape="face">
+    <div class="stage" id="photo"><img src="assets/lalit-chaudhari.webp" width="720" height="900" loading="lazy" alt="Lalit Chaudhari, wearing glasses and a white shirt with blue stripes"></div>
+    <div class="words">
+      <h2>Who you’d work with</h2>
+      <article class="passage" id="experience"><h3>Experience</h3><p class="say">I’m an AI engineer at Agnotic Technologies, taking AI SaaS products and multi-agent workflows from architecture to production. Before that I worked on agentic AI and marketing automation at CloudCove.ai.</p></article>
+      <article class="passage" id="education"><h3>Education</h3><p class="say">I hold a Master of Computer Applications (MCA) from Pimpri Chinchwad College of Engineering, under Savitribai Phule Pune University.</p></article>
+      <article class="passage" id="principles"><h3>How I make decisions</h3><p class="say">I use AI where it changes the outcome and plain code where it doesn’t. I prefer code another engineer can follow over a clever one-liner.</p><a class="go" href="https://lalitchaudhari.dev">Visit my main site, lalitchaudhari.dev</a></article>
+    </div>
+  </div>
+</section>
 
-    <article class="passage" id="location">
-      <h3>Location</h3>
-      <p>I’m based in Pune, India. I take freelance projects in Pune and work remotely with teams anywhere.</p>
-    </article>
-  </section>
-
-  <section aria-labelledby="h-me">
-    <h2 id="h-me">Who you would work with</h2>
-    <img class="portrait" src="assets/lalit-chaudhari.webp" width="720" height="900" loading="lazy" alt="Lalit Chaudhari, wearing glasses and a white shirt with blue stripes">
-
-    <article class="passage" id="experience">
-      <h3>Experience</h3>
-      <p>I’m an AI engineer at Agnotic Technologies, taking AI SaaS products and multi-agent workflows from architecture to production. Before that I worked on agentic AI and marketing automation at CloudCove.ai.</p>
-    </article>
-
-    <article class="passage" id="education">
-      <h3>Education</h3>
-      <p>I hold a Master of Computer Applications (MCA) from Pimpri Chinchwad College of Engineering, under Savitribai Phule Pune University.</p>
-    </article>
-
-    <article class="passage" id="principles">
-      <h3>How I make decisions</h3>
-      <p>I use AI where it changes the outcome and plain code where it doesn’t. I prefer code another engineer can follow at 2 a.m. over a clever one-liner.</p>
-      <a class="go" href="https://lalitchaudhari.dev">Visit my main site, lalitchaudhari.dev</a>
-    </article>
-  </section>
-
-  <section class="contact" aria-labelledby="h-contact">
-    <h2 id="h-contact">Tell me what you need built</h2>
-    <p>A few lines about the problem is enough to start. I reply within 48 hours.</p>
-    <a class="btn" href="https://lalitchaudhari.dev/contact">Contact me</a>
-    <ul class="links">
-      <li><a href="https://www.linkedin.com/in/lalit-chaudhari-553a4332b/">LinkedIn</a></li>
-      <li><a href="https://github.com/lalit-ch01">GitHub</a></li>
-      <li><a href="https://www.instagram.com/lalit_b_chaudhari/">Instagram</a></li>
-    </ul>
-  </section>
+<section class="sun end" data-shape="hi">
+  <div class="pin">
+    <div class="stage"></div>
+    <div class="words">
+      <h2>Tell me what you need built</h2>
+      <p class="say">A few lines about the problem is enough to start. I reply within 48 hours.</p>
+      <a class="btn" href="https://lalitchaudhari.dev/contact">Contact me</a>
+      <ul class="links">
+        <li><a href="https://www.linkedin.com/in/lalit-chaudhari-553a4332b/">LinkedIn</a></li>
+        <li><a href="https://github.com/lalit-ch01">GitHub</a></li>
+        <li><a href="https://www.instagram.com/lalit_b_chaudhari/">Instagram</a></li>
+        <li><button class="quiet" type="button" data-pause hidden>Pause motion</button></li>
+      </ul>
+    </div>
+  </div>
+</section>
 </main>
+
+<div class="dock" id="dock">
+  <div class="panel" id="panel" hidden>
+    <div id="tips"><ul class="try" aria-label="Example questions">
+      <li><button type="button">What have you built for colleges?</button></li>
+      <li><button type="button">Can you add a chatbot to our product?</button></li>
+      <li><button type="button">How do you price a project?</button></li>
+      <li><button type="button">What’s your favourite film?</button></li>
+    </ul></div>
+    <div id="reply" hidden>
+      <div id="out" aria-live="polite"></div>
+      <div class="foot">
+        <details>
+          <summary>How it chose this</summary>
+          <ol class="rank" id="rank"></ol>
+          <p id="norank" hidden>No passage shares a word with your question.</p>
+          <p>Your question is scored against every passage on this page with BM25, a keyword ranking method. It runs in your browser: no language model, and nothing you type is sent anywhere.</p>
+        </details>
+        <button class="quiet" type="button" id="close">Close</button>
+      </div>
+    </div>
+  </div>
+  <form class="bar" role="search" id="form">
+    <label class="vh" for="q">Ask about Lalit’s work</label>
+    <input id="q" name="q" type="search" autocomplete="off" enterkeyhint="search" maxlength="160" placeholder="Ask about my work…">
+    <button type="submit">Ask</button>
+  </form>
 </div>
-<a class="again" href="#ask">Ask a question</a>
 
 <script>
+// The particle field: one canvas, one set of dots, a new formation for every scene.
+(() => {
+  const root = document.documentElement, canvas = document.getElementById('field');
+  const gl = canvas.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: true });
+  if (!gl) { root.classList.add('flat'); return; }
+
+  const still = matchMedia('(prefers-reduced-motion:reduce)');
+  let paused = still.matches;
+  const PAL = { // dots, accent dots
+    blue: [[1, 1, 1], [1, .875, .24]], ink: [[.70, .75, 1], [1, .875, .24]],
+    paper: [[.133, .2, .79], [1, .70, 0]], sun: [[.043, .059, .18], [.133, .2, .79]]
+  };
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+  const prog = gl.createProgram();
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, `attribute vec4 p;uniform vec2 r;varying float a,v;
+    void main(){a=p.w;v=clamp(p.z,0.,1.);gl_Position=vec4(p.x/r.x*2.-1.,1.-p.y/r.y*2.,0.,1.);gl_PointSize=max(p.z,1.5);}`));
+  gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, `precision mediump float;varying float a,v;uniform float edge,fade;uniform vec3 c0,c1,d0,d1;
+    void main(){float d=length(gl_PointCoord-.5);float m=smoothstep(.5,.38,d)*fade*v;
+    vec3 c=gl_FragCoord.y>edge?mix(c0,c1,a):mix(d0,d1,a);gl_FragColor=vec4(c*m,m);}`));
+  gl.linkProgram(prog); gl.useProgram(prog);
+  const U = {}; ['r', 'edge', 'fade', 'c0', 'c1', 'd0', 'd1'].forEach(n => U[n] = gl.getUniformLocation(prog, n));
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  const at = gl.getAttribLocation(prog, 'p');
+  gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 4, gl.FLOAT, false, 0, 0);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+
+  let N, X, Y, S, A, VX, VY, K, R1, R2, buf, portrait, W, H, dpr;
+  const scenes = [...document.querySelectorAll('[data-shape]')].map(node => ({ node, kind: node.dataset.shape, stage: node.querySelector('.stage') }));
+  const blocks = [...document.querySelectorAll('main > section')].map(node => ({ node, pal: PAL[['blue', 'ink', 'paper', 'sun'].find(c => node.classList.contains(c))] }));
+  const photo = document.getElementById('photo');
+
+  /* ---- Formations. Each is drawn flat, then sampled into dots. Units: 1 = stage height. ---- */
+  const Q = 420;
+  const bar = (c, x, y, w, h, r = h / 2) => { c.beginPath(); c.roundRect(x, y, w, h, r); c.fill(); };
+  const cut = (c, f) => { c.globalCompositeOperation = 'destination-out'; const s = c.fillStyle; c.fillStyle = '#000'; f(); c.fillStyle = s; c.globalCompositeOperation = 'source-over'; };
+  const W1 = a => `rgba(255,255,255,${a})`, Y1 = '#ff0';
+  const DRAW = {
+    pages: { ar: 1.02, layers: [2, 1, 0].map(i => ({ z: .2 - i * .2, f: c => {
+      const x = 36 + i * 62, y = 74 - i * 34, w = 236, h = 312;
+      c.fillStyle = W1(i ? .34 : .4); bar(c, x, y, w, h, 14);
+      c.fillStyle = W1(i ? .75 : 1); bar(c, x + 24, y + 28, w * .5, 17, 4);
+      for (let k = 0; k < 9; k++) {
+        const hot = !i && (k === 2 || k === 3 || k === 6);
+        cut(c, () => bar(c, x + 18, y + 62 + k * 26, w - 36, 22, 3));
+        c.fillStyle = hot ? Y1 : W1(i ? .7 : .95);
+        bar(c, x + 24, y + 67 + k * 26, (w - 48) * [1, .9, 1, .62, .96, 1, .8, .94, .5][k], hot ? 15 : 9, 3);
+      }
+      if (i) cut(c, () => bar(c, 36 + (i - 1) * 62 - 6, 74 - (i - 1) * 34 - 6, w + 12, h + 12, 16));
+    } })) },
+    plan: { ar: 1.22, layers: [{ z: -.12, f: c => { c.fillStyle = W1(.32); for (let k = 0; k < 7; k++) bar(c, 24 + k * 77, 14, 5, 392, 2); } },
+      { z: .1, f: c => [[0, 150, 0], [54, 190, 0], [132, 150, 1], [180, 200, 0], [262, 150, 0], [316, 130, 1], [372, 98, 0]].forEach(([x, w, hot], k) => {
+        c.fillStyle = hot ? Y1 : W1(.92); bar(c, 22 + x, 20 + k * 56, w, 36, 10); }) }] },
+    bubble: { ar: 1.12, layers: [{ z: 0, f: c => {
+      c.fillStyle = W1(.8); bar(c, 28, 62, 386, 254, 58);
+      c.beginPath(); c.moveTo(96, 290); c.lineTo(84, 400); c.lineTo(206, 306); c.fill();
+      cut(c, () => { bar(c, 84, 126, 236, 26); bar(c, 84, 176, 274, 26); bar(c, 84, 226, 168, 26); c.beginPath(); c.arc(398, 84, 74, 0, 7); c.fill(); }); } },
+      { z: .22, f: c => { c.fillStyle = Y1; c.beginPath(); c.arc(398, 84, 56, 0, 7); c.fill(); cut(c, () => { bar(c, 390, 52, 16, 40, 8); c.beginPath(); c.arc(398, 110, 9, 0, 7); c.fill(); }); } }] },
+    lens: { ar: 1.08, layers: [{ z: -.14, f: c => { c.fillStyle = W1(.55); [360, 410, 330, 400, 280, 380, 300].forEach((w, k) => bar(c, 22, 26 + k * 54, w, 20, 5)); cut(c, () => { c.beginPath(); c.arc(262, 196, 134, 0, 7); c.fill(); }); } },
+      { z: .16, f: c => { c.strokeStyle = W1(1); c.lineWidth = 27; c.beginPath(); c.arc(262, 196, 118, 0, 7); c.stroke();
+        c.lineWidth = 42; c.lineCap = 'round'; c.beginPath(); c.moveTo(354, 288); c.lineTo(424, 372); c.stroke();
+        c.fillStyle = Y1; bar(c, 186, 158, 152, 28, 6); bar(c, 186, 206, 104, 28, 6); } }] },
+    app: { ar: 1.3, layers: [{ z: -.1, f: c => { c.fillStyle = W1(.3); bar(c, 14, 40, 518, 346, 20); cut(c, () => { bar(c, 34, 104, 96, 262, 10); bar(c, 150, 104, 362, 160, 10); bar(c, 150, 280, 172, 86, 10); bar(c, 340, 280, 172, 86, 10); }); } },
+      { z: .06, f: c => { c.fillStyle = W1(1); [38, 66, 94].forEach(x => { c.beginPath(); c.arc(x + 6, 72, 9, 0, 7); c.fill(); }); c.fillStyle = W1(.8);
+        for (let k = 0; k < 6; k++) bar(c, 40, 112 + k * 42, [80, 62, 74, 50, 70, 58][k], 17, 5); bar(c, 158, 292, 100, 17, 5); bar(c, 158, 326, 140, 26, 5); bar(c, 350, 292, 76, 17, 5); bar(c, 350, 326, 120, 26, 5); } },
+      { z: .24, f: c => { c.fillStyle = Y1; [46, 78, 62, 104, 90, 142].forEach((h, k) => bar(c, 164 + k * 58, 256 - h, 40, h, 7)); } }] },
+    loop: { ar: 1, layers: [{ z: 0, f: c => { c.strokeStyle = c.fillStyle = W1(.95); c.lineWidth = 46;
+      [0, Math.PI].forEach(o => { c.beginPath(); c.arc(210, 210, 148, o + .32, o + 2.55); c.stroke(); const a = o + 2.62; c.save(); c.translate(210 + 148 * Math.cos(a), 210 + 148 * Math.sin(a)); c.rotate(a + Math.PI / 2); c.beginPath(); c.moveTo(-8, -52); c.lineTo(62, 0); c.lineTo(-8, 52); c.fill(); c.restore(); }); } },
+      { z: .24, f: c => { c.fillStyle = Y1; c.beginPath(); [[226, 128], [160, 226], [204, 226], [190, 296], [262, 192], [216, 192]].forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.fill(); } }] },
+    person: { ar: 1, layers: [{ z: -.08, f: c => { c.strokeStyle = W1(.9); c.lineWidth = 34; c.beginPath(); c.arc(210, 210, 180, 0, 7); c.stroke(); } },
+      { z: .16, f: c => { c.fillStyle = c.strokeStyle = Y1; c.beginPath(); c.arc(210, 102, 31, 0, 7); c.fill(); c.lineCap = c.lineJoin = 'round'; c.lineWidth = 35;
+        c.beginPath(); c.moveTo(108, 166); c.lineTo(182, 184); c.lineTo(238, 184); c.lineTo(312, 166); c.stroke();
+        c.beginPath(); c.moveTo(192, 190); c.lineTo(188, 240); c.lineTo(156, 326); c.moveTo(228, 190); c.lineTo(232, 240); c.lineTo(264, 326); c.moveTo(210, 190); c.lineTo(210, 236); c.stroke(); } }] },
+    stairs: { fit: 1, layers: [{ z: 0, f: (c, w) => { const gap = w > Q * 1.2 ? 24 / 390 * Q : 8, cw = (w - gap * 3) / 4;
+      for (let k = 0; k < 4; k++) { const h = Q * (.26 + k * .24), g = c.createLinearGradient(0, Q - h, 0, Q); g.addColorStop(0, W1(1)); g.addColorStop(1, W1(.24)); c.fillStyle = k === 3 ? Y1 : g; c.fillRect(k * (cw + gap), Q - h, cw, h); } } }] },
+    hi: { ar: 1.32, layers: [{ z: 0, f: c => { c.font = '900 330px "Mona Sans"'; try { c.fontStretch = 'expanded'; } catch (e) {} c.textBaseline = 'alphabetic'; c.fillStyle = W1(.95); c.fillText('Hi', 14, 330); const w = c.measureText('Hi').width; c.fillStyle = Y1; c.beginPath(); c.arc(14 + w + 58, 288, 44, 0, 7); c.fill(); } }] }
+  };
+
+  const made = {};
+  function form(kind, sw, sh2) {
+    const key = kind === 'stairs' ? kind + Math.round(sw) + 'x' + Math.round(sh2) : kind;
+    if (made[key]) return made[key];
+    const F = { x: new Float32Array(N), y: new Float32Array(N), z: new Float32Array(N), s: new Float32Array(N), a: new Float32Array(N), turn: .2, ar: 1 };
+    if (kind === 'portrait' || kind === 'face') {
+      for (let i = 0; i < N; i++) { const o = i * 5;
+        F.x[i] = ((portrait[o] + .5 + portrait[o + 1] % 2 / 2) / 152 - .5) * .8; F.y[i] = (portrait[o + 1] + .5) / 190 - .5; F.s[i] = portrait[o + 2] / 255 / 190 * 1.3; F.a[i] = portrait[o + 3]; F.z[i] = kind === 'face' ? 0 : portrait[o + 4] / 255 * .26 - .1; }
+      F.ar = .8; F.turn = kind === 'face' ? 0 : .13;
+      return made[key] = F;
+    }
+    if (kind === 'funnel') {
+      F.flow = 1; F.ar = 2.5; F.turn = 0;
+      for (let i = 0; i < N; i++) { F.x[i] = R1[i]; F.y[i] = R2[i] * 2 - 1; F.a[i] = 0; F.s[i] = 1; }
+      return made[key] = F;
+    }
+    const d = DRAW[kind], ar = d.fit ? sw / sh2 : d.ar, w = Math.round(Q * ar), all = [];
+    const layers = d.layers.map(l => { const cv = document.createElement('canvas'); cv.width = w; cv.height = Q; const c = cv.getContext('2d', { willReadFrequently: true }); l.f(c, w); return { z: l.z, px: c.getImageData(0, 0, w, Q).data }; });
+    const collect = step => { const out = []; layers.forEach(l => { let r = 0; for (let y = step / 2; y < Q; y += step * .87, r++) for (let x = step / 2 + (r % 2 ? step / 2 : 0); x < w; x += step) { const o = ((y | 0) * w + (x | 0)) * 4, al = l.px[o + 3]; if (al > 40) out.push([x / Q - ar / 2, y / Q - .5, l.z, al / 255, l.px[o + 2] < 90 ? 1 : 0]); } }); return out; };
+    let step = 2.6, pts = collect(step);
+    while (pts.length > N * .97) { step *= 1.05; pts = collect(step); }
+    for (let i = pts.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [pts[i], pts[j]] = [pts[j], pts[i]]; }
+    for (let i = 0; i < N; i++) {
+      const p = pts[i];
+      if (p) { F.x[i] = p[0]; F.y[i] = p[1]; F.z[i] = p[2]; F.s[i] = Math.pow(p[3], .8) * step / Q * 1.14; F.a[i] = p[4]; }
+      else { F.x[i] = (R1[i] - .5) * ar * .98; F.y[i] = R2[i] - .5; F.z[i] = (R1[i * 7 % N] - .5) * .9; F.s[i] = i - pts.length < 150 ? .0045 : 0; F.a[i] = 0; } // spare dots drift as dust
+    }
+    F.ar = ar; if (d.fit) F.turn = 0;
+    return made[key] = F;
+  }
+
+  let now = null, since = 0, lastTop = 0, time = 0, prev = 0, fade = 1, px = -1e4, py = -1e4, heat = 0, tilt = 0, aim = 0, first = true;
+  function pick() {
+    let best = scenes[0];
+    for (const s of scenes) if (s.node.getBoundingClientRect().top < H * .52) best = s;
+    return best;
+  }
+  function size() {
+    dpr = Math.min(devicePixelRatio || 1, 2); W = canvas.clientWidth; H = canvas.clientHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr; gl.viewport(0, 0, canvas.width, canvas.height); gl.uniform2f(U.r, W, H);
+    for (const k in made) if (k.startsWith('stairs')) delete made[k];
+  }
+
+  function frame(t) {
+    requestAnimationFrame(frame);
+    if (document.hidden) { prev = t; return; }
+    const dt = Math.min((t - prev) / 1000 || .016, .034); prev = t;
+    if (!paused) time += dt;
+    const sc = pick(), b = sc.stage.getBoundingClientRect(), F = form(sc.kind, b.width, b.height);
+    if (sc !== now) {
+      if (now && !paused) for (let i = 0; i < N; i++) { const q = R1[i] * 6.283, f = 260 + R2[i] * 520; VX[i] += Math.cos(q) * f; VY[i] += Math.sin(q) * f; }
+      now = sc; since = t; lastTop = b.top; photo.classList.remove('show');
+    }
+    const shift = b.top - lastTop; lastTop = b.top; // travel with the page, so scrolling never smears the figure
+    const face = sc.kind === 'face', ready = face && t - since > (paused ? 0 : 1250);
+    if (ready) photo.classList.add('show');
+    fade += ((ready ? 0 : 1) - fade) * (paused ? 1 : Math.min(1, dt * 7));
+
+    const scale = Math.min(b.width / F.ar, b.height), cx = b.left + b.width / 2, cy = F.ar === .8 && !face ? b.bottom - scale / 2 : b.top + b.height / 2;
+    tilt += (aim - tilt) * Math.min(1, dt * 4);
+    const ang = F.turn ? Math.sin(time * .55) * F.turn + tilt * .3 : 0, ca = Math.cos(ang), sa = Math.sin(ang);
+    heat *= Math.pow(.12, dt);
+    const RR = Math.min(130, W * .16), RR2 = RR * RR, snap = paused || (first && still.matches);
+    const fw = b.width, fh = Math.min(b.height, b.width * .62), fs = Math.max(.42, Math.min(1, fw / 1300)), ring = Math.min(fh * .105, fw * .05);
+
+    for (let i = 0; i < N; i++) {
+      let tx, ty, ts, ta = F.a[i];
+      if (F.flow) {
+        if (i % 6 === 0) { // three stations on the line
+          const k = (i / 6 | 0) % 3, q = R1[i] * 6.283, r = ring * (1 + R2[i] * .32);
+          tx = b.left + fw * (.60 + k * .135) + Math.cos(q) * r; ty = cy + Math.sin(q) * r; ts = 4.2 * fs; ta = 0;
+        } else {
+          const u = (F.x[i] + time * (.035 + R2[i] * .03)) % 1, e = Math.max(0, 1 - u / .56), w = .5 * Math.pow(e, 1.5) * (e > 0 ? 1 : 0) + .022;
+          tx = b.left + u * fw * 1.04 - fw * .02; ty = cy + F.y[i] * w * fh * 1.0 + Math.sin(u * 9 + i) * 3 * e; ta = u > .56 ? 1 : 0; ts = (2.6 + R1[(i * 3) % N] * 4.6 * (.35 + e)) * fs;
+        }
+      } else {
+        const x0 = F.x[i] * ca + F.z[i] * sa, z0 = F.z[i] * ca - F.x[i] * sa, pz = 1 / (1 - z0 * .42);
+        tx = cx + x0 * pz * scale; ty = cy + F.y[i] * (1 + (pz - 1) * .6) * scale; ts = F.s[i] * scale * pz;
+      }
+      if (snap) { X[i] = tx; Y[i] = ty; VX[i] = VY[i] = 0; S[i] = ts; A[i] = ta; }
+      else {
+        Y[i] += shift;
+        const k = K[i], c = 1.75 * Math.sqrt(k);
+        if (F.flow && Math.abs(tx - X[i]) > fw * .7 && t - since > 1500) X[i] = tx; // wrapped round to the start
+        VX[i] += ((tx - X[i]) * k - VX[i] * c) * dt; VY[i] += ((ty - Y[i]) * k - VY[i] * c) * dt;
+        if (heat > .02) { const dx = X[i] - px, dy = Y[i] - py, d2 = dx * dx + dy * dy; if (d2 < RR2) { const d = Math.sqrt(d2) + .01, f = (1 - d / RR) * 5200 * heat * dt; VX[i] += dx / d * f; VY[i] += dy / d * f; } }
+        X[i] += VX[i] * dt; Y[i] += VY[i] * dt;
+        const g = Math.min(1, dt * 6); S[i] += (ts - S[i]) * g; A[i] += (ta - A[i]) * g;
+      }
+      const o = i * 4; buf[o] = X[i]; buf[o + 1] = Y[i]; buf[o + 2] = S[i] * dpr; buf[o + 3] = A[i];
+    }
+    first = false;
+
+    let up = blocks[0], down = blocks[0], edge = 0;
+    for (let i = 0; i < blocks.length; i++) { const top = blocks[i].node.getBoundingClientRect().top; if (top <= 0) { up = down = blocks[i]; } else if (top < H) { down = blocks[i]; edge = (H - top) * dpr; break; } }
+    gl.uniform1f(U.edge, edge); gl.uniform1f(U.fade, fade);
+    gl.uniform3fv(U.c0, up.pal[0]); gl.uniform3fv(U.c1, up.pal[1]); gl.uniform3fv(U.d0, down.pal[0]); gl.uniform3fv(U.d1, down.pal[1]);
+    gl.bufferData(gl.ARRAY_BUFFER, buf, gl.DYNAMIC_DRAW);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.POINTS, 0, N);
+  }
+
+  Promise.all([fetch('assets/portrait.bin').then(r => { if (!r.ok) throw r; return r.arrayBuffer(); }), document.fonts ? document.fonts.load('900 40px "Mona Sans"').catch(() => 0) : 0]).then(([bin]) => {
+    portrait = new Uint8Array(bin); N = portrait.length / 5 | 0;
+    [X, Y, S, A, VX, VY, K, R1, R2] = Array.from({ length: 9 }, () => new Float32Array(N)); buf = new Float32Array(N * 4);
+    size();
+    for (let i = 0; i < N; i++) {
+      R1[i] = Math.random(); R2[i] = Math.random(); K[i] = 16 + Math.random() * 44;
+      const q = R1[i] * 6.283, r = Math.max(W, H) * (.15 + R2[i] * .6); X[i] = W * .6 + Math.cos(q) * r; Y[i] = H * .5 + Math.sin(q) * r; S[i] = 1;
+    }
+    addEventListener('resize', size);
+    addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; heat = 1; aim = e.pointerType === 'mouse' ? px / W * 2 - 1 : 0; }, { passive: true });
+    document.addEventListener('pointerleave', () => { aim = 0; heat = 0; });
+    const pauses = document.querySelectorAll('[data-pause]');
+    const label = () => pauses.forEach(p => { p.hidden = false; p.textContent = paused ? 'Play motion' : 'Pause motion'; });
+    pauses.forEach(p => p.addEventListener('click', () => { paused = !paused; label(); }));
+    label(); requestAnimationFrame(frame);
+  }).catch(() => root.classList.add('flat'));
+})();
+
+// Ask: BM25 search over the text of this page.
 (() => {
   const $ = s => document.querySelector(s);
   const STOP = new Set(('a an the and or but of to in on at for with from by is are was were be been am do does did done can could will would should have has had i me my you your yours we us our it its this that these those there here what whats which who whom how when where why if so as not no any some about into over than then very just please tell know lalit chaudhari he his him get got make made need want like good best much many long go let lets im ill youre isnt doesnt dont cant thing something work take project stop').split(' '));
@@ -322,19 +579,16 @@ h2{font-size:clamp(1.625rem,1.3rem + 1.3vw,2.125rem);line-height:1.12;letter-spa
 
   // Split passages into sentences so a single one can be cited.
   const docs = [...document.querySelectorAll('.passage')].map(node => {
-    const p = node.querySelector('p'), title = node.querySelector('h3').textContent;
-    const parts = p.textContent.split(/(?<=[.?!])\s+(?=[A-Z])/);
-    p.textContent = '';
-    const sents = parts.map((text, i) => {
-      const s = document.createElement('span');
-      s.className = 's'; s.textContent = text;
-      if (i) p.append(' ');
-      p.append(s);
-      return { s, text, terms: words(text).map(stem) };
+    const title = node.querySelector('h2,h3').textContent, sents = [];
+    node.querySelectorAll('p,li').forEach(p => {
+      const parts = p.textContent.split(/(?<=[.?!])\s+(?=[A-Z])/);
+      p.textContent = '';
+      parts.forEach((text, i) => {
+        const s = document.createElement('span'); s.className = 's'; s.textContent = text;
+        if (i) p.append(' '); p.append(s); sents.push({ s, text, terms: words(text).map(stem) });
+      });
     });
-    const head = words(title).map(stem);
-    const terms = [...head, ...head, ...sents.flatMap(x => x.terms)];
-    const tf = Object.create(null);
+    const head = words(title).map(stem), terms = [...head, ...head, ...sents.flatMap(x => x.terms)], tf = Object.create(null);
     terms.forEach(t => tf[t] = (tf[t] || 0) + 1);
     return { el: node, title, sents, tf, len: terms.length };
   });
@@ -375,62 +629,55 @@ h2{font-size:clamp(1.625rem,1.3rem + 1.3vw,2.125rem);line-height:1.12;letter-spa
   }
 
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
-  const out = $('#out'), rank = $('#rank'), input = $('#q'), chips = [...document.querySelectorAll('.try button')];
+  const out = $('#out'), rank = $('#rank'), input = $('#q'), panel = $('#panel'), tips = $('#tips'), reply = $('#reply'), wide = matchMedia('(min-width:62rem)');
+  const open = answer => { panel.hidden = false; tips.hidden = answer; reply.hidden = !answer; };
+  const shut = () => { panel.hidden = true; };
+  const go = d => { // pinned scenes scroll to their block, everything else to the passage itself
+    const scene = d.el.closest('.hold');
+    if (scene) window.scrollTo({ top: scene.getBoundingClientRect().top + scrollY + (scene.offsetHeight - innerHeight) * .5 });
+    else d.el.scrollIntoView({ block: 'center' });
+  };
 
-  function ask(question, byVisitor) {
-    question = question.trim();
+  function ask(question, move) {
+    question = question.trim().slice(0, 160);
     if (!question) { input.focus(); return; }
     input.value = question;
-    chips.forEach(c => c.setAttribute('aria-pressed', c.textContent === question));
     const { hits, used, missing } = search(question);
-
     document.querySelectorAll('.s.on').forEach(s => s.classList.remove('on'));
-    document.querySelectorAll('.num').forEach(n => n.remove());
     out.replaceChildren();
-
     used.forEach((h, i) => {
-      const line = el('p', 'line', h.sent.text + ' ');
-      const a = el('a', 'cite', String(i + 1));
-      a.href = '#' + h.d.el.id;
+      const line = el('p', 'line', h.sent.text + ' '), a = el('a', 'cite', String(i + 1));
+      a.href = '#' + (h.d.el.id || h.d.el.closest('[id]').id);
       a.setAttribute('aria-label', 'Source ' + (i + 1) + ': ' + h.d.title);
+      a.addEventListener('click', e => { e.preventDefault(); if (!wide.matches) shut(); go(h.d); });
       line.append(a); out.append(line);
-      const n = el('span', 'num', String(i + 1)); n.setAttribute('aria-hidden', 'true');
-      h.d.el.append(n);
-      requestAnimationFrame(() => h.sent.s.classList.add('on'));
+      h.sent.s.dataset.n = i + 1; h.sent.s.classList.add('on');
     });
     if (!used.length) {
-      const line = el('p', 'line', 'Nothing on this page answers that, so it won’t guess. ');
-      const a = el('a', '', 'Contact me'); a.href = 'https://lalitchaudhari.dev/contact';
-      line.append(a, ' and I’ll answer it myself.');
-      out.append(line);
-    } else if (missing.length) {
-      out.append(el('p', 'gap', 'This page doesn’t mention ' + missing.slice(0, 3).map(w => '“' + w + '”').join(' or ') + '.'));
-    }
-
+      const line = el('p', 'line', 'Nothing on this page answers that, so it won’t guess. '), a = el('a', '', 'Contact me');
+      a.href = 'https://lalitchaudhari.dev/contact'; line.append(a, ' and I’ll answer it myself.'); out.append(line);
+    } else if (missing.length) out.append(el('p', 'gap', 'This page doesn’t mention ' + missing.slice(0, 3).map(w => '“' + w + '”').join(' or ') + '.'));
     const top = hits[0].score || 1;
     rank.replaceChildren(...hits.filter(h => h.score > 0).slice(0, 5).map(h => {
-      const li = el('li'), bar = el('span'), fill = el('i');
-      fill.style.width = (h.score / top * 100) + '%'; bar.append(fill);
-      li.append(el('span', '', h.d.title), bar, el('b', '', h.score.toFixed(1)));
-      return li;
+      const li = el('li'), track = el('span'), fill = el('i'); fill.style.width = (h.score / top * 100) + '%'; track.append(fill);
+      li.append(el('span', '', h.d.title), track, el('b', '', h.score.toFixed(1))); return li;
     }));
-
     $('#norank').hidden = hits[0].score > 0;
-
-    if (byVisitor) {
-      history.replaceState(null, '', '?q=' + encodeURIComponent(question));
-      if (used.length && matchMedia('(min-width:62rem)').matches) used[0].d.el.scrollIntoView();
-    }
+    open(true);
+    if (move) { history.replaceState(null, '', '?q=' + encodeURIComponent(question)); if (used.length && wide.matches) go(used[0].d); if (!wide.matches) input.blur(); }
   }
 
   $('#form').addEventListener('submit', e => { e.preventDefault(); ask(input.value, true); });
-  chips.forEach(c => c.addEventListener('click', () => ask(c.textContent, true)));
+  document.querySelectorAll('.try button').forEach(c => c.addEventListener('click', () => ask(c.textContent, true)));
+  input.addEventListener('focus', () => { if (panel.hidden) open(false); });
+  input.addEventListener('input', () => { if (!input.value) open(false); });
+  $('#close').addEventListener('click', () => { shut(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') shut(); });
+  document.addEventListener('pointerdown', e => { if (!tips.hidden && !e.target.closest('#dock')) shut(); });
+  $('#dock').addEventListener('focusout', e => { if (e.relatedTarget && !e.relatedTarget.closest('#dock') && !tips.hidden) shut(); });
 
   const shared = new URLSearchParams(location.search).get('q');
-  ask((shared || chips[0].textContent).slice(0, 160), false);
-  if (!shared) input.value = '';
-
-  new IntersectionObserver(([e]) => $('.again').classList.toggle('show', !e.isIntersecting)).observe($('#form'));
+  if (shared) ask(shared, false);
   window.pageSearch = search;
 })();
 </script>
